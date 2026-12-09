@@ -22,13 +22,14 @@
     <link rel="stylesheet" href="styles/large.css">
 
     <script src="scripts/dates.js"></script>
+    <script type="module" src="scripts/main.js" defer></script>
 </head>
 <body>
 
     <header>
-        <div class="header-brand">
-            <img src="images/favicon.ico" alt="Chamber Logo" class="logo">
-            <p>Glem &amp; Beauty Parlour</p>
+        <div class="site-header">
+            <img src="images/favicon.ico" alt="Beauty Parlour Logo" class="logo">
+            <p><strong>Glem &amp; Beauty Parlour</strong></p>
         </div>
 
         <button id="hamburger-menu" aria-label="Toggle Navigation Menu">&#9776;</button>
@@ -43,7 +44,45 @@
        
     </header>
 
-    <main></main>
+     <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Welcome to Velour &amp; Glow Beauty Parlour</h1>
+          <p>Explore facials, hair styling, nail treatments, and spa rituals. Save your favorites and estimate your visit total before booking.</p>
+          <a href="services.html" class="btn btn-primary">Browse All 16 Treatments</a>
+        </div>
+        <aside class="hero-box">
+          <h2>How It Works</h2>
+          <ul>
+            <li>Browse treatments by category or keyword.</li>
+            <li>Click <strong>Details</strong> to read care tips.</li>
+            <li>Save treatments to your appointment list.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <div id="status-area"></div>
+      <h2>Popular Treatments</h2>
+      <div id="featured-list" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="treatment-modal" class="info-modal" aria-labelledby="modal-title">
+    <div class="modal-top">
+      <h2 id="modal-title">Treatment Details</h2>
+      <button type="button" id="close-modal-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-main"></div>
+    <div class="modal-actions">
+      <button type="button" id="done-modal-btn" class="btn btn-outline">Close</button>
+      <button type="button" id="modal-save-btn" class="btn btn-primary">+ Add to Session</button>
+    </div>
+  </dialog>
+
+
     <footer>
         <div class="footer-contact">
             <p><strong>Glem &amp; Beauty Parlor</strong></p>

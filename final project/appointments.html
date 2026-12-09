@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="styles/large.css">
 
     <script src="scripts/dates.js"></script>
+    <script type="module" src="scripts/main.js" defer></script>
 </head>
 <body>
 
@@ -35,15 +36,79 @@
     
         <nav id="primary-nav">
             <ul>
-                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="services.html">Service Menu</a></li>
-                <li><a href="appointments.html">My Session</a></li>
+                <li><a href="appointments.html" class="active">My Session</a></li>
             </ul>
         </nav>
        
     </header>
 
-    <main></main>
+    <main>
+         <main class="container">
+    <h1>Appointments &amp; Saved Session</h1>
+    <div id="status-area"></div>
+    <div id="booking-status"></div>
+
+    <div class="planner-grid">
+      <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h2 style="margin:0;">Saved Treatments</h2>
+          <button type="button" id="clear-btn" class="btn btn-outline">Clear</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span id="total-count" class="stat-num">0</span>
+            <span>Selected Services</span>
+          </div>
+          <div class="stat-card">
+            <span id="total-price" class="stat-num">$0</span>
+            <span>Estimated Total</span>
+          </div>
+        </div>
+
+        <div id="saved-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Request an Appointment</h2>
+        <form id="booking-form" class="form-stack">
+          <div class="field">
+            <label for="client-name">Full Name</label>
+            <input type="text" id="client-name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="client-email">Email</label>
+            <input type="email" id="client-email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="preferred-date">Preferred Date</label>
+            <input type="date" id="preferred-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Appointment Request</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="treatment-modal" class="info-modal" aria-labelledby="modal-title">
+    <div class="modal-top">
+      <h2 id="modal-title">Treatment Details</h2>
+      <button type="button" id="close-modal-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-main"></div>
+    <div class="modal-actions">
+      <button type="button" id="done-modal-btn" class="btn btn-outline">Close</button>
+      <button type="button" id="modal-save-btn" class="btn btn-primary">+ Add to Session</button>
+    </div>
+  </dialog>
+    </main>
+
     <footer>
         <div class="footer-contact">
             <p><strong>Glem &amp; Beauty Parlor</strong></p>

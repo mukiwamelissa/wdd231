@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="styles/large.css">
 
     <script src="scripts/dates.js"></script>
+    <script type="module" src="scripts/main.js" defer></script>
 </head>
 <body>
 
@@ -35,15 +36,72 @@
     
         <nav id="primary-nav">
             <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="services.html">Service Menu</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Service Menu</a></li>
                 <li><a href="appointments.html">My Session</a></li>
             </ul>
         </nav>
        
     </header>
 
-    <main></main>
+    <main>
+        <main class="container">
+    <h1>Treatment Menu</h1>
+    <div id="status-area"></div>
+
+    <section class="controls" aria-label="Filter and view controls">
+      <div class="filter-row">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input type="search" id="search-input" placeholder="Search facial, hair, nails...">
+        </div>
+
+        <div class="field">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="all">All Categories</option>
+            <option value="Skincare">Skincare</option>
+            <option value="Hair Styling">Hair Styling</option>
+            <option value="Nails">Nails</option>
+            <option value="Brows & Lashes">Brows &amp; Lashes</option>
+            <option value="Body & Spa">Body &amp; Spa</option>
+            <option value="Makeup">Makeup</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort-select">Sort Price</label>
+          <select id="sort-select">
+            <option value="default">Default</option>
+            <option value="price-low">Low to High</option>
+            <option value="price-high">High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="view-buttons">
+        <button type="button" id="grid-view-btn" class="view-btn active">Grid View</button>
+        <button type="button" id="list-view-btn" class="view-btn">List View</button>
+      </div>
+    </section>
+
+    <p id="results-count"></p>
+    <section id="services-list" class="cards-grid"></section>
+  </main>
+
+  <dialog id="treatment-modal" class="info-modal" aria-labelledby="modal-title">
+    <div class="modal-top">
+      <h2 id="modal-title">Treatment Details</h2>
+      <button type="button" id="close-modal-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-main"></div>
+    <div class="modal-actions">
+      <button type="button" id="done-modal-btn" class="btn btn-outline">Close</button>
+      <button type="button" id="modal-save-btn" class="btn btn-primary">+ Add to Session</button>
+    </div>
+  </dialog>
+    </main>
+
     <footer>
         <div class="footer-contact">
             <p><strong>Glem &amp; Beauty Parlor</strong></p>
