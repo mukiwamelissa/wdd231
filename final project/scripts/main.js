@@ -1,4 +1,4 @@
-import { getTreatments } from "./api.js";
+import { getTreatments } from "./scripts/api.js";
 import {
   getSavedIds,
   toggleSavedTreatment,
@@ -7,8 +7,8 @@ import {
   saveViewMode,
   saveBooking,
   getSavedBooking,
-} from "./storage.js";
-import { setupModal, openTreatmentModal } from "./modal.js";
+} from "./scripts/storage.js";
+import { setupModal, openTreatmentModal } from "./scripts/modal.js";
 
 let allTreatments = [];
 

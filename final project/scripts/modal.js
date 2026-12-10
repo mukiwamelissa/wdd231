@@ -1,4 +1,4 @@
-import { getSavedIds } from "./storage.js";
+import { getSavedIds } from "./scripts/storage.js";
 
 let modalEl = null;
 let triggerEl = null;

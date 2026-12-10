@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Attributions | Velour &amp; Glow Beauty Parlour</title>
+  <title>Attributions | Glem &amp; Beauty Parlour</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="styles/small.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+
+  <script src="scripts/dates.js" defer></script>
+  <script type="module" src="scripts/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,15 +47,21 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; 2026 Velour &amp; Glow Beauty Parlour | Open Tue–Sun, 9:00 AM – 7:00 PM</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="services.html">Service Menu</a>
-        <a href="appointments.html">My Session</a>
-      </div>
-    </div>
-  </footer>
+    <footer>
+        <div class="footer-contact">
+            <p><strong>Glem &amp; Beauty Parlor</strong></p>
+            <p>12 Main Street, Sandton<br>Johannesburg, 2196<br>info@glem&beautyparlor.co.za<br>(011) 555-2300</p>
+        </div>
+        <div class="socials">
+            <a href="https://www.youtube.com" title="YouTube">▶</a>
+            <a href="https://twitter.com" title="Twitter">𝕏</a>
+            <a href="https://www.linkedin.com" title="LinkedIn">in</a>
+        </div>
+        <div class="footer-dev">
+            <p><b>WDD231 Class Project</b><br>Glem &amp; Beauty Parlor<br> &copy; <span id="currentyear"></span> | <strong>Melissa Mukiwa</strong> | WDD 231</p>
+            <p>Last Modified: <span id="lastModified"></span></p>
+        </div>
+    </footer>
+
 </body>
 </html>
